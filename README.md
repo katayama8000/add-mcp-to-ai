@@ -2,6 +2,8 @@
 
 リモートの MCP サーバーを、Claude・Codex・Gemini・ChatGPT に追加するためのページのサンプルです。`index.html` 1 枚だけで動きます（ビルド不要）。
 
+**デモ:** https://katayama8000.github.io/add-mcp-to-ai/
+
 ```sh
 open index.html
 ```
