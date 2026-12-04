@@ -17,8 +17,8 @@ open index.html
 | Claude | **ワンクリック**。名前と URL が入った「カスタムコネクタを追加」画面が開き、ユーザーが「追加」を押す | [Anthropic のドキュメント](https://claude.com/docs/connectors/building/directory-vs-custom)の install link |
 | Codex | コマンドをコピーして実行（`codex mcp add <名前> --url <URL>`） | Codex CLI の `codex mcp add` |
 | Gemini CLI | コマンドをコピーして実行（`gemini mcp add --transport http -s user <名前> <URL>`） | [Gemini CLI のドキュメント](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md) |
-| ChatGPT | URL をコピーして、設定画面から手で追加 | 追加画面を開く公式のリンクがない |
-| Gemini（Web アプリ） | URL をコピーして、設定画面から手で追加 | 追加画面を開く公式のリンクがない |
+| ChatGPT | **ボタン + 貼り付け**。押すと URL をコピーして [Plugins 画面](https://chatgpt.com/plugins)を開く。「Add custom MCP server」に貼る | [OpenAI のヘルプ](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。値を入れて開くリンクはない |
+| Gemini（Web アプリ） | **ボタン + 貼り付け**。押すと URL をコピーして [Connected Apps の設定](https://gemini.google.com/apps)を開く。「Add a custom app」に貼る | [Google のヘルプ](https://support.google.com/gemini/answer/17209137)。値を入れて開くリンクはない |
 
 ## Claude のリンク
 
@@ -34,4 +34,6 @@ https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=
 
 ## 注意
 
+- ChatGPT で使えるのは Business・Enterprise・Edu プランの Web 版です。
+- Gemini で使えるのは、個人の Google アカウントで米国・18 歳以上・英語設定などの条件を満たす場合です。
 - ChatGPT と Gemini の設定画面の名前は、サービス側の変更で変わることがあります。

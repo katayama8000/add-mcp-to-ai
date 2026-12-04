@@ -144,31 +144,38 @@
   </section>
 
   <section class="card">
-    <h2>ChatGPT <span class="tag">手動</span></h2>
-    <p>追加画面を直接開くリンクはまだ用意されていません。URL をコピーして、ChatGPT の設定から追加します。</p>
+    <h2>ChatGPT <span class="tag">ボタン + 貼り付け</span></h2>
+    <p>
+      ボタンを押すと、MCP サーバーの URL をコピーして、ChatGPT の Plugins 画面を開きます。
+      ChatGPT には値を入れた状態で開くリンクがないので、URL は貼り付けてください。
+    </p>
     <ol>
-      <li>下のボタンで URL をコピーする</li>
-      <li>ChatGPT を開き、カスタムの MCP サーバー（コネクタ）を追加する画面を開く</li>
-      <li>名前と URL を貼り付けて保存する</li>
+      <li>「+」→「Add custom MCP server」を選ぶ</li>
+      <li>名前を入れ、Connection の URL に貼り付ける</li>
+      <li>認証を選び、注意を確認して「Create as a plugin」を押す</li>
+      <li>できたプラグインをインストールする</li>
     </ol>
     <div class="row" style="margin-top: 12px">
-      <button class="button" data-copy="url">URL をコピー</button>
-      <a class="button" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT を開く</a>
+      <a class="button primary" data-copy-and-open="url" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Add to ChatGPT</a>
     </div>
+    <p style="margin-top: 10px">ChatGPT の Business・Enterprise・Edu プランの Web 版で使えます。</p>
   </section>
 
   <section class="card">
-    <h2>Gemini（Web アプリ） <span class="tag">手動</span></h2>
-    <p>追加画面を直接開くリンクはまだ用意されていません。URL をコピーして、Gemini の設定から追加します。</p>
+    <h2>Gemini（Web アプリ） <span class="tag">ボタン + 貼り付け</span></h2>
+    <p>
+      ボタンを押すと、MCP サーバーの URL をコピーして、Gemini の Connected Apps の設定を開きます。
+      Gemini には値を入れた状態で開くリンクがないので、URL は貼り付けてください。
+    </p>
     <ol>
-      <li>下のボタンで URL をコピーする</li>
-      <li>Gemini を開き、設定の「Connected Apps」から「Add a custom app」を選ぶ</li>
-      <li>URL を貼り付けて保存する</li>
+      <li>「Custom apps」の「Add a custom app」を選ぶ</li>
+      <li>URL を貼り付けて「Next」を押す</li>
+      <li>画面の案内に従ってログインする</li>
     </ol>
     <div class="row" style="margin-top: 12px">
-      <button class="button" data-copy="url">URL をコピー</button>
-      <a class="button" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini を開く</a>
+      <a class="button primary" data-copy-and-open="url" href="https://gemini.google.com/apps" target="_blank" rel="noopener">Add to Gemini</a>
     </div>
+    <p style="margin-top: 10px">個人の Google アカウント、米国、18 歳以上、英語設定などの条件があります。</p>
   </section>
 
   <p class="note">
@@ -218,6 +225,14 @@
       const label = button.textContent
       button.textContent = "コピーしました"
       setTimeout(() => (button.textContent = label), 1500)
+    })
+  })
+
+  // ChatGPT and Gemini have no link that prefills the form: copy the URL to
+  // paste, then let the link open their settings page.
+  document.querySelectorAll("[data-copy-and-open]").forEach(link => {
+    link.addEventListener("click", () => {
+      navigator.clipboard.writeText(values[link.dataset.copyAndOpen]).catch(() => {})
     })
   })
 
